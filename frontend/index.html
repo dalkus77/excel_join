@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Excel Join</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Excel Join</h1>
+        <p class="subtitle">2개의 엑셀 파일을 업로드하고 공통 컬럼을 선택해서 Join 결과를 즉시 다운로드합니다.</p>
+      </header>
+
+      <section class="card">
+        <h2>1) 파일 업로드 (드래그 & 드롭)</h2>
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <div class="dz-title">여기에 엑셀 파일 2개를 드롭하세요</div>
+          <div class="dz-hint">또는 <label class="file-label"><input id="fileInput" type="file" accept=".xlsx,.xlsm,.xlsb,.xls" multiple />파일 선택</label></div>
+        </div>
+        <div id="fileList" class="file-list"></div>
+
+        <div class="row">
+          <button id="analyzeBtn" class="btn primary" disabled>공통 컬럼 불러오기</button>
+          <div id="uploadStatus" class="muted"></div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>진행률</span>
+            <span id="progressText" class="muted">0%</span>
+          </div>
+          <div class="progress">
+            <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+          </div>
+          <div id="progressMsg" class="muted"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) Join 설정</h2>
+
+        <div class="row gap">
+          <div class="field">
+            <label>Join 종류</label>
+            <select id="joinType">
+              <option value="inner">Inner Join</option>
+              <option value="left">Left Outer Join</option>
+              <option value="right">Right Outer Join</option>
+              <option value="outer">Full Outer Join</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>공통 컬럼 (체크박스 선택)</label>
+          <div id="columnsWrap" class="columns-wrap empty">
+            <div class="muted">업로드 후 “공통 컬럼 불러오기”를 눌러주세요.</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="joinBtn" class="btn" disabled>Join 실행 (완료 즉시 자동 다운로드)</button>
+          <div id="joinStatus" class="muted"></div>
+        </div>
+      </section>
+
+      <footer class="footer muted">
+        서버 포트: 5130
+      </footer>
+    </div>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
+

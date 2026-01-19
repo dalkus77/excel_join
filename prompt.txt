@@ -1,0 +1,26 @@
+[2026-01-19]
+USER_INFO:
+OS Version: win32 10.0.19045
+Shell: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Workspace Path: C:\cursor\join
+
+USER_RULES:
+- 매 Agent 모드 대화가 끝날 때마다, 사용자의 입력 내용을 prompt.txt 파일에 추가로 저장
+- Drag & Drop을 이용한 다중 파일 업로드
+- 처리가 끝난 파일의 이름에 한글이 깨지지 않게
+- 다운로드 링크/버튼 없이 완료 즉시 다운로드
+- 처리 과정은 프로그래스바로 표시
+- Backend: c:\python312 파이썬 사용, .venv 생성, 설치+실행을 하나의 배치파일로, 1GB 대용량 처리
+
+USER_QUERY:
+목표: 두개의 엑셀파일 Join 프로그램
+기능: 공통컬럼 체크박스 선택, 선택 컬럼 기준 Join, Join 종류(Inner/Left/Right/Full Outer) 선택, 포트 5130
+
+[2026-01-19 추가 요청]
+- join 실행 버튼은 새로고침 없이 이미 업로드한 파일로 계속 수행 가능해야 함
+
+[2026-01-19 배포 요청]
+- Render로 무료 배포하기
+- render.yaml (Blueprint 모드)로 설정
+- Git 초기화 및 GitHub 푸시까지 진행
+
